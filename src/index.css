@@ -1,0 +1,1637 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Uthmanic Hafs';
+    src: url('/fonts/UthmanicHafs.woff2') format('woff2');
+    font-display: swap;
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  #root {
+    max-width: 100%;
+  }
+
+  .font-islamic {
+    letter-spacing: -1px;
+  }
+
+  .font-quran {
+    font-family: 'Uthmanic Hafs', 'Traditional Arabic', serif;
+  }
+
+  html[data-font-scale='large'] {
+    font-size: 112.5%;
+  }
+
+  html[data-font-scale='xlarge'] {
+    font-size: 125%;
+  }
+
+  html[data-high-contrast='true'] body {
+    @apply text-gray-900;
+  }
+
+  html[data-high-contrast='true'] .content-container {
+    @apply bg-white;
+  }
+
+  html[data-high-contrast='true'] .content-container.bayram-theme {
+    @apply bg-green-50;
+  }
+
+  html[data-high-contrast='true'] a {
+    @apply underline;
+  }
+
+  html[data-high-contrast='true'] :focus-visible {
+    outline: 2px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+
+  html[data-high-contrast='true'] button,
+  html[data-high-contrast='true'] [role='button'] {
+    border: 2px solid currentColor;
+  }
+
+  html[data-high-contrast='true'] input,
+  html[data-high-contrast='true'] select,
+  html[data-high-contrast='true'] textarea {
+    border: 2px solid #374151;
+  }
+
+  html[data-reduce-motion='true'] *,
+  html[data-reduce-motion='true'] *::before,
+  html[data-reduce-motion='true'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  html[data-theme='dark'] body {
+    background-color: #1a0e04;
+    color: #f5e6d3;
+  }
+}
+
+@layer components {
+  /* Header: row1 (h-14) + row2 nav on 1100px+ */
+  .content-container {
+    @apply min-h-screen bg-gradient-to-br from-amber-50 to-yellow-50 pt-14 min-[1100px]:pt-[6.6rem] pb-8;
+  }
+
+  .content-container.bayram-theme {
+    @apply bg-gradient-to-br from-green-50 to-emerald-50;
+  }
+
+  /* Tema yüzeyleri — açık mod */
+  .theme-card {
+    @apply bg-gradient-to-br from-white via-amber-50/40 to-amber-100/30 rounded-xl border border-amber-200/70;
+  }
+
+  .theme-panel {
+    @apply bg-white/95 backdrop-blur-sm border border-amber-200/80;
+  }
+
+  .theme-card-soft {
+    @apply bg-amber-50 border border-amber-100/80;
+  }
+
+  .theme-btn-soft {
+    @apply border border-amber-200/80 text-amber-800 bg-amber-50/50 hover:bg-amber-100 hover:border-amber-300;
+  }
+
+  .theme-select {
+    @apply border border-amber-200/80 bg-white text-gray-900;
+  }
+
+  .theme-section-title {
+    @apply text-amber-900;
+  }
+
+  .theme-list-link {
+    @apply text-gray-700 hover:text-amber-800 hover:bg-amber-100/60;
+  }
+
+  .theme-chip {
+    @apply text-amber-800 bg-amber-100/70 hover:bg-amber-200/70;
+  }
+
+  .theme-card-divider {
+    @apply border-amber-200/60;
+  }
+
+  .theme-stat-emerald {
+    @apply bg-gradient-to-br from-white to-emerald-50/40 border border-emerald-200/60;
+  }
+
+  .theme-stat-amber {
+    @apply bg-gradient-to-br from-white to-amber-50/60 border border-amber-200/70;
+  }
+
+  .theme-verse-default {
+    @apply bg-gradient-to-br from-white via-white to-amber-50/25;
+  }
+
+  .theme-verse-read {
+    @apply bg-gradient-to-br from-emerald-50/50 via-white to-emerald-50/20;
+  }
+
+  .theme-verse-memorized {
+    @apply bg-gradient-to-br from-amber-50/80 via-white to-amber-50/40;
+  }
+
+  .theme-verse-badge {
+    @apply bg-gradient-to-b from-amber-50 via-amber-100/40 to-amber-50 border-amber-200/60;
+  }
+
+  .theme-verse-actions {
+    @apply bg-stone-100/90 border-stone-200/80;
+  }
+
+  .theme-quran-arabic {
+    @apply text-amber-950;
+  }
+
+  .theme-quran-title {
+    @apply text-amber-900/75;
+  }
+
+  .theme-quran-translation {
+    @apply text-amber-900/80;
+  }
+
+  .theme-input {
+    @apply bg-white text-gray-900;
+  }
+
+  .theme-checkbox {
+    @apply shrink-0 cursor-pointer rounded border-gray-300 text-amber-600 focus:ring-amber-500 focus:ring-offset-0;
+  }
+
+  .theme-search-input {
+    @apply bg-gray-50 text-gray-900 placeholder:text-gray-400;
+  }
+
+  .theme-search-icon {
+    @apply text-gray-400;
+  }
+
+  .theme-filter-panel {
+    @apply bg-white rounded-2xl border border-amber-100 shadow-sm p-5 mb-8;
+  }
+
+  .theme-filter-clear {
+    @apply bg-gray-200 text-gray-600 hover:bg-gray-300;
+  }
+
+  .theme-card-icon-bg {
+    @apply bg-amber-200/50;
+  }
+
+  .theme-card-icon {
+    @apply text-amber-800;
+  }
+
+  .theme-count-badge {
+    @apply text-xs font-medium text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full;
+  }
+
+  .theme-social-link {
+    @apply text-stone-600;
+  }
+
+  .nav-link-icon {
+    @apply text-gray-400;
+  }
+
+  .nav-link-icon-active {
+    @apply text-amber-500;
+  }
+
+  .nav-link-text-active {
+    @apply text-amber-700;
+  }
+
+  .nav-link {
+    @apply text-gray-600 hover:bg-gray-50 hover:text-amber-600;
+  }
+
+  .nav-link-active {
+    @apply bg-amber-50 text-amber-700 nav-link-text-active font-semibold;
+  }
+
+  .theme-dropdown-item {
+    @apply flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 transition-colors;
+  }
+
+  .theme-dropdown-item-active {
+    @apply flex items-center gap-2 px-4 py-2 bg-amber-50 text-amber-700 nav-link-text-active font-semibold;
+  }
+
+  .theme-page-toolbar {
+    @apply rounded-2xl border border-amber-100 bg-white/80 px-4 py-3 shadow-sm;
+  }
+
+  .theme-export-menu {
+    @apply relative inline-flex rounded-xl border border-amber-100 bg-white/90 shadow-sm;
+  }
+
+  .theme-export-trigger {
+    @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-amber-800 hover:bg-amber-50 transition-colors;
+  }
+
+  .theme-dropdown {
+    @apply bg-white rounded-xl shadow-lg border border-amber-100 py-2;
+  }
+
+  .theme-dropdown-header {
+    @apply border-b border-gray-100;
+  }
+
+  .theme-dropdown-divider {
+    @apply border-t border-gray-100;
+  }
+
+  .theme-hadith-divider {
+    @apply border-t border-amber-100;
+  }
+
+  .theme-separator-line {
+    @apply block h-px bg-amber-300/50;
+  }
+
+  .theme-separator-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.9)];
+  }
+
+  .theme-footer-dot {
+    @apply bg-stone-400 group-hover:bg-amber-600;
+  }
+
+  .theme-progress-track {
+    @apply bg-gray-100 rounded-full overflow-hidden;
+  }
+
+  .theme-progress-ring-bg {
+    color: #f3f4f6;
+  }
+
+  .theme-welcome-banner {
+    @apply bg-gradient-to-r from-amber-50 to-amber-100/80 border border-amber-200 rounded-xl p-6 text-center;
+  }
+
+  .theme-reading-nudge-guest {
+    @apply bg-amber-100/80 border border-amber-200 rounded-xl;
+  }
+
+  .theme-reading-nudge-guest-text {
+    @apply text-sm text-amber-900;
+  }
+
+  .theme-reading-nudge-guest-link {
+    @apply font-semibold underline text-amber-900 hover:text-amber-950;
+  }
+
+  .theme-reading-nudge-guest-dismiss {
+    @apply text-amber-700 hover:text-amber-900 p-1;
+  }
+
+  .theme-profile-card {
+    @apply bg-white rounded-xl shadow-lg;
+  }
+
+  .theme-profile-nav-btn {
+    @apply bg-amber-50 text-amber-800 hover:bg-amber-100;
+  }
+
+  .theme-profile-nav-btn-active {
+    @apply bg-amber-600 text-white;
+  }
+
+  .theme-profile-tab-btn {
+    @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+  }
+
+  .theme-profile-tab-btn-active {
+    @apply bg-amber-600 text-white;
+  }
+
+  .theme-logout-btn {
+    @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+  }
+
+  .theme-filter-clear-btn {
+    @apply bg-gray-100 text-gray-600 hover:bg-gray-200;
+  }
+
+  .theme-narrator-icon-bg {
+    @apply bg-stone-50 group-hover:bg-stone-100;
+  }
+
+  .theme-narrator-icon {
+    @apply text-stone-600;
+  }
+
+  .theme-view-tabs {
+    @apply flex rounded-lg border border-amber-100 overflow-hidden;
+  }
+
+  .theme-view-tab {
+    @apply bg-white text-gray-600 hover:bg-amber-50;
+  }
+
+  .theme-view-tab-active {
+    @apply bg-amber-600 text-white;
+  }
+
+  .admin-shell {
+    @apply min-h-screen bg-gradient-to-br from-amber-50 to-amber-100 flex;
+  }
+
+  .admin-tab {
+    @apply text-gray-600 hover:bg-amber-50 hover:text-amber-900;
+  }
+
+  .admin-tab-active {
+    @apply bg-amber-100 text-amber-800 border-l-2 border-amber-600;
+  }
+
+  .admin-search-btn {
+    @apply bg-gray-100 text-gray-800 hover:bg-gray-200;
+  }
+
+  .theme-citation-item {
+    @apply text-sm text-gray-700 bg-amber-50/50 border border-amber-100 rounded-lg px-3 py-2;
+  }
+
+  .theme-citation-link {
+    @apply text-amber-700 hover:text-amber-900 hover:underline transition-colors;
+  }
+
+  .theme-citation-raw {
+    @apply mt-2 text-sm text-gray-600 leading-relaxed border-l-2 border-amber-200 pl-3;
+  }
+
+  .theme-citation-chip {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-sm text-amber-800 transition-colors hover:bg-amber-100 hover:border-amber-300 hover:text-amber-900;
+    min-height: 2.125rem;
+  }
+
+  .theme-citation-chip--lg {
+    @apply px-3 py-1.5 text-base;
+  }
+
+  .theme-citation-chip-num {
+    @apply text-xs text-amber-600;
+  }
+
+  .theme-favorite-verse-card {
+    @apply bg-amber-50/50 border border-amber-100 rounded-xl hover:border-amber-200 transition-colors;
+  }
+
+  .theme-verse-divider {
+    @apply w-[40%] h-px bg-gradient-to-l from-amber-400/90 to-amber-200/30;
+  }
+
+  .theme-hadith-summary-card {
+    @apply bg-white rounded-xl border border-amber-100/70 shadow-sm;
+  }
+
+  /* Dini gün renkleri — açık mod (çift tire Tailwind ile uyumsuz; tek tire kullan) */
+  .cal-ev-bg-kandil { background-color: #fef3c7; }
+  .cal-ev-text-kandil { color: #92400e; }
+  .cal-ev-dot-kandil { background-color: #f59e0b; }
+
+  .cal-ev-bg-bayram { background-color: #dcfce7; }
+  .cal-ev-text-bayram { color: #166534; }
+  .cal-ev-dot-bayram { background-color: #22c55e; }
+
+  .cal-ev-bg-arefe { background-color: #dbeafe; }
+  .cal-ev-text-arefe { color: #1e40af; }
+  .cal-ev-dot-arefe { background-color: #3b82f6; }
+
+  .cal-ev-bg-ramazan { background-color: #ccfbf1; }
+  .cal-ev-text-ramazan { color: #115e59; }
+  .cal-ev-dot-ramazan { background-color: #14b8a6; }
+
+  .cal-ev-bg-three-months { background-color: #f3e8ff; }
+  .cal-ev-text-three-months { color: #6b21a8; }
+  .cal-ev-dot-three-months { background-color: #a855f7; }
+
+  .cal-ev-bg-new-year { background-color: #fee2e2; }
+  .cal-ev-text-new-year { color: #991b1b; }
+  .cal-ev-dot-new-year { background-color: #ef4444; }
+
+  .cal-ev-bg-ashura { background-color: #e0e7ff; }
+  .cal-ev-text-ashura { color: #3730a3; }
+  .cal-ev-dot-ashura { background-color: #6366f1; }
+
+  .cal-ev-bg-default { background-color: #f3f4f6; }
+  .cal-ev-text-default { color: #374151; }
+  .cal-ev-dot-default { background-color: #6b7280; }
+
+  .cal-ev-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+  }
+
+  .cal-ev-legend {
+    box-shadow: inset 0 0 0 1px rgba(180, 140, 60, 0.15);
+  }
+
+  .cal-year-info {
+    @apply text-gray-600;
+  }
+
+  .cal-mini-month {
+    @apply border border-amber-200/60 bg-white/50;
+  }
+
+  .cal-mini-month:hover,
+  .cal-mini-month:focus-visible {
+    @apply border-amber-400 bg-amber-50/40 shadow-sm;
+  }
+
+  .cal-mini-month-title {
+    @apply text-amber-800;
+  }
+
+  .cal-mini-month:hover .cal-mini-month-title,
+  .cal-mini-month:focus-visible .cal-mini-month-title {
+    @apply text-amber-600;
+  }
+
+  .hadith-preview-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hadith-preview-clamp--2 {
+    -webkit-line-clamp: 2;
+  }
+
+  .hadith-preview-clamp--3 {
+    -webkit-line-clamp: 3;
+  }
+
+  .cal-day {
+    @apply border-gray-100;
+  }
+
+  .cal-day-today {
+    @apply border-amber-400;
+  }
+
+  .cal-day-today:not(.cal-day-today--has-event) {
+    @apply bg-amber-50/50;
+  }
+
+  .cal-day-today--has-event {
+    @apply ring-2 ring-inset ring-amber-400/50;
+  }
+
+  .cal-day-today-num {
+    @apply font-semibold text-amber-800;
+  }
+
+  .hadith-card-status-read {
+    @apply border-l-4 border-l-emerald-500 bg-emerald-50/40;
+  }
+
+  .hadith-card-status-favorite {
+    @apply border-l-4 border-l-rose-500 bg-rose-50/40;
+  }
+
+  .hadith-card-status-both {
+    @apply border-l-4 border-l-rose-500 bg-gradient-to-r from-rose-50/50 to-emerald-50/40;
+  }
+
+  /* Koyu mod — hero kahverengi paleti (#2a1708, #3d2410, #1f1205, #1a0e04) */
+  html[data-theme='dark'] .content-container {
+    background: linear-gradient(to bottom right, #1a0e04, #2a1708 45%, #1f1205);
+  }
+
+  html[data-theme='dark'] .content-container.bayram-theme {
+    background: linear-gradient(to bottom right, #0f1a12, #1a2e1f 45%, #0f1a12);
+  }
+
+  html[data-theme='dark'] .dark-panel {
+    background-color: #2a1708;
+    border-color: rgba(194, 170, 99, 0.28);
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .dark-panel h2,
+  html[data-theme='dark'] .dark-panel legend,
+  html[data-theme='dark'] .dark-panel span {
+    color: #f0e0c0;
+  }
+
+  html[data-theme='dark'] .bg-white {
+    background-color: #2a1708;
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .bg-white\/95 {
+    background-color: rgba(42, 23, 8, 0.95);
+  }
+
+  html[data-theme='dark'] header.bg-transparent {
+    background: transparent;
+  }
+
+  html[data-theme='dark'] header:not(.bg-transparent) {
+    border-color: rgba(194, 170, 99, 0.22);
+    background-color: rgba(42, 23, 8, 0.95);
+  }
+
+  html[data-theme='dark'] footer {
+    background: linear-gradient(to bottom right, #1a0e04, #2a1708);
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-card,
+  html[data-theme='dark'] .theme-panel,
+  html[data-theme='dark'] .theme-card-soft,
+  html[data-theme='dark'] .theme-stat-emerald,
+  html[data-theme='dark'] .theme-stat-amber {
+    background: linear-gradient(to bottom right, #3d2410, #2a1708 55%, #1f1205);
+    border-color: rgba(194, 170, 99, 0.28);
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .theme-btn-soft,
+  html[data-theme='dark'] .theme-chip {
+    background-color: rgba(61, 36, 16, 0.85);
+    border-color: rgba(194, 170, 99, 0.35);
+    color: #e8d5a8;
+  }
+
+  html[data-theme='dark'] .theme-btn-soft:hover,
+  html[data-theme='dark'] .theme-chip:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-select {
+    background-color: #2a1708;
+    border-color: rgba(194, 170, 99, 0.35);
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .theme-section-title {
+    color: #e8d5a8;
+  }
+
+  html[data-theme='dark'] .theme-list-link {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-list-link:hover {
+    color: #f5e6c8;
+    background-color: rgba(194, 170, 99, 0.12);
+  }
+
+  html[data-theme='dark'] .theme-card-divider {
+    border-color: rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .theme-verse-default,
+  html[data-theme='dark'] .theme-verse-read,
+  html[data-theme='dark'] .theme-verse-memorized {
+    background: linear-gradient(to bottom right, #3d2410, #2a1708);
+  }
+
+  html[data-theme='dark'] .theme-verse-read {
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  html[data-theme='dark'] .theme-verse-memorized {
+    border-color: rgba(194, 170, 99, 0.55);
+  }
+
+  html[data-theme='dark'] .theme-verse-badge {
+    background: linear-gradient(to bottom, #3d2410, #2a1708);
+    border-color: rgba(194, 170, 99, 0.25);
+  }
+
+  html[data-theme='dark'] .theme-verse-actions {
+    background-color: rgba(26, 14, 4, 0.65);
+    border-color: rgba(194, 170, 99, 0.18);
+  }
+
+  html[data-theme='dark'] .theme-favorite-verse-card {
+    background: linear-gradient(to bottom right, #3d2410, #2a1708 55%, #1f1205);
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .theme-favorite-verse-card:hover {
+    border-color: rgba(194, 170, 99, 0.42);
+  }
+
+  html[data-theme='dark'] .theme-verse-divider {
+    background: linear-gradient(to left, rgba(194, 170, 99, 0.65), rgba(194, 170, 99, 0.08));
+  }
+
+  html[data-theme='dark'] .theme-hadith-summary-card {
+    background: linear-gradient(to bottom right, #3d2410, #2a1708 55%, #1f1205);
+    border-color: rgba(194, 170, 99, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(236, 213, 144, 0.06),
+      0 2px 10px rgba(0, 0, 0, 0.45),
+      0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Dini gün renkleri — koyu mod */
+  html[data-theme='dark'] .cal-ev-bg-kandil {
+    background-color: rgba(120, 78, 0, 0.58);
+    border-color: rgba(236, 213, 144, 0.35);
+  }
+  html[data-theme='dark'] .cal-ev-text-kandil { color: #ecd590; }
+  html[data-theme='dark'] .cal-ev-dot-kandil { background-color: #ecd590; }
+
+  html[data-theme='dark'] .cal-ev-bg-bayram {
+    background-color: rgba(20, 83, 45, 0.58);
+    border-color: rgba(134, 239, 172, 0.35);
+  }
+  html[data-theme='dark'] .cal-ev-text-bayram { color: #86efac; }
+  html[data-theme='dark'] .cal-ev-dot-bayram { background-color: #4ade80; }
+
+  html[data-theme='dark'] .cal-ev-bg-arefe {
+    background-color: rgba(30, 58, 138, 0.58);
+    border-color: rgba(147, 197, 253, 0.35);
+  }
+  html[data-theme='dark'] .cal-ev-text-arefe { color: #93c5fd; }
+  html[data-theme='dark'] .cal-ev-dot-arefe { background-color: #60a5fa; }
+
+  html[data-theme='dark'] .cal-ev-bg-ramazan {
+    background-color: rgba(15, 94, 88, 0.58);
+    border-color: rgba(94, 234, 212, 0.35);
+  }
+  html[data-theme='dark'] .cal-ev-text-ramazan { color: #5eead4; }
+  html[data-theme='dark'] .cal-ev-dot-ramazan { background-color: #2dd4bf; }
+
+  html[data-theme='dark'] .cal-ev-bg-three-months {
+    background-color: rgba(76, 29, 149, 0.58);
+    border-color: rgba(216, 180, 254, 0.35);
+  }
+  html[data-theme='dark'] .cal-ev-text-three-months { color: #d8b4fe; }
+  html[data-theme='dark'] .cal-ev-dot-three-months { background-color: #a78bfa; }
+
+  html[data-theme='dark'] .cal-ev-bg-new-year {
+    background-color: rgba(100, 28, 28, 0.62);
+    border-color: rgba(248, 113, 113, 0.4);
+  }
+  html[data-theme='dark'] .cal-ev-text-new-year { color: #fca5a5; }
+  html[data-theme='dark'] .cal-ev-dot-new-year { background-color: #f87171; }
+
+  html[data-theme='dark'] .cal-ev-bg-ashura {
+    background-color: rgba(49, 46, 129, 0.62);
+    border-color: rgba(165, 180, 252, 0.4);
+  }
+  html[data-theme='dark'] .cal-ev-text-ashura { color: #a5b4fc; }
+  html[data-theme='dark'] .cal-ev-dot-ashura { background-color: #818cf8; }
+
+  html[data-theme='dark'] .cal-ev-bg-default {
+    background-color: rgba(61, 36, 16, 0.75);
+    border-color: rgba(194, 170, 99, 0.3);
+  }
+  html[data-theme='dark'] .cal-ev-text-default { color: #d4c4a8; }
+  html[data-theme='dark'] .cal-ev-dot-default { background-color: #c2aa63; }
+
+  html[data-theme='dark'] .cal-ev-dot {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+
+  html[data-theme='dark'] .cal-ev-legend {
+    box-shadow: inset 0 0 0 1px rgba(194, 170, 99, 0.12);
+  }
+
+  html[data-theme='dark'] .cal-year-info {
+    color: #b8a88a;
+  }
+
+  html[data-theme='dark'] .cal-mini-month {
+    border-color: rgba(194, 170, 99, 0.28);
+    background-color: rgba(42, 23, 8, 0.45);
+  }
+
+  html[data-theme='dark'] .cal-mini-month:hover,
+  html[data-theme='dark'] .cal-mini-month:focus-visible {
+    border-color: #c2aa63;
+    background-color: rgba(61, 36, 16, 0.75);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  html[data-theme='dark'] .cal-mini-month-title {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .cal-mini-month:hover .cal-mini-month-title,
+  html[data-theme='dark'] .cal-mini-month:focus-visible .cal-mini-month-title {
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .cal-day {
+    border-color: rgba(194, 170, 99, 0.15);
+  }
+
+  html[data-theme='dark'] .cal-day-today {
+    border-color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .cal-day-today:not(.cal-day-today--has-event) {
+    background-color: rgba(160, 104, 0, 0.22);
+  }
+
+  html[data-theme='dark'] .cal-day-today--has-event {
+    box-shadow: inset 0 0 0 2px rgba(236, 213, 144, 0.32);
+    border-color: #ecd590;
+  }
+
+  html[data-theme='dark'] .cal-day-today-num {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-quran-arabic {
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-quran-title,
+  html[data-theme='dark'] .theme-quran-translation {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-input {
+    background-color: #2a1708;
+    border-color: rgba(194, 170, 99, 0.35);
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .theme-input::placeholder {
+    color: #a89878;
+  }
+
+  html[data-theme='dark'] .theme-input:focus {
+    background-color: #3d2410;
+    border-color: rgba(236, 213, 144, 0.45);
+  }
+
+  html[data-theme='dark'] .theme-checkbox,
+  html[data-theme='dark'] input[type='checkbox'] {
+    accent-color: #c2aa63;
+    background-color: #2a1708;
+    border-color: rgba(194, 170, 99, 0.4);
+  }
+
+  html[data-theme='dark'] .theme-checkbox:focus,
+  html[data-theme='dark'] input[type='checkbox']:focus {
+    outline: none;
+    --tw-ring-color: rgba(194, 170, 99, 0.45);
+    box-shadow: 0 0 0 2px rgba(194, 170, 99, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-checkbox:disabled,
+  html[data-theme='dark'] input[type='checkbox']:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  html[data-theme='dark'] .theme-search-input {
+    background-color: rgba(42, 23, 8, 0.85);
+    border-color: rgba(194, 170, 99, 0.28);
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .theme-search-input::placeholder {
+    color: #a89878;
+  }
+
+  html[data-theme='dark'] .theme-search-input:focus {
+    background-color: rgba(61, 36, 16, 0.95);
+    border-color: rgba(194, 170, 99, 0.4);
+  }
+
+  html[data-theme='dark'] .theme-search-icon {
+    color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .theme-filter-panel {
+    background: linear-gradient(to bottom right, #3d2410, #2a1708 55%, #1f1205);
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .theme-filter-clear {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-filter-clear:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-card-icon-bg {
+    background-color: rgba(97, 79, 27, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-card-icon {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-count-badge {
+    color: #ecd590;
+    background-color: rgba(97, 79, 27, 0.45);
+  }
+
+  html[data-theme='dark'] .theme-social-link {
+    color: #a06800;
+    background-color: rgba(42, 23, 8, 0.85);
+    border-color: rgba(160, 104, 0, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-social-link:hover {
+    color: #fff;
+  }
+
+  html[data-theme='dark'] .nav-link-icon {
+    color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .nav-link-icon-active {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .nav-link-text-active {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .nav-link {
+    color: #b8a88a;
+  }
+
+  html[data-theme='dark'] .nav-link:hover {
+    background-color: rgba(194, 170, 99, 0.16);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .nav-link-active {
+    background-color: rgba(160, 104, 0, 0.45);
+    color: #ecd590;
+    box-shadow: inset 0 0 0 1px rgba(236, 213, 144, 0.28);
+  }
+
+  html[data-theme='dark'] .theme-dropdown-item {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-dropdown-item:hover {
+    background-color: rgba(194, 170, 99, 0.16);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-dropdown-item-active {
+    background-color: rgba(160, 104, 0, 0.45);
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-page-toolbar {
+    background: linear-gradient(to bottom right, #3d2410, #2a1708 55%, #1f1205);
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .theme-export-menu {
+    background-color: rgba(42, 23, 8, 0.9);
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .theme-export-trigger {
+    color: #e8d5a8;
+  }
+
+  html[data-theme='dark'] .theme-export-trigger:hover {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-dropdown-header,
+  html[data-theme='dark'] .theme-dropdown-divider {
+    border-color: rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .theme-hadith-divider {
+    border-color: rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .theme-separator-line {
+    background-color: rgba(194, 170, 99, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-separator-dot {
+    background-color: #c2aa63;
+    box-shadow: 0 0 10px rgba(194, 170, 99, 0.5);
+  }
+
+  html[data-theme='dark'] .theme-footer-dot {
+    background-color: #a06800;
+  }
+
+  html[data-theme='dark'] .group:hover .theme-footer-dot {
+    background-color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-progress-track {
+    background-color: rgba(61, 36, 16, 0.75);
+  }
+
+  html[data-theme='dark'] .theme-progress-ring-bg {
+    color: rgba(61, 36, 16, 0.75);
+  }
+
+  html[data-theme='dark'] .theme-welcome-banner {
+    background: linear-gradient(to right, #3d2410, #2a1708);
+    border-color: rgba(194, 170, 99, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-welcome-banner h2 {
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-reading-nudge-guest {
+    background: linear-gradient(to right, #3d2410, #2a1708);
+    border-color: rgba(194, 170, 99, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-reading-nudge-guest-text,
+  html[data-theme='dark'] .theme-reading-nudge-guest-link {
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-reading-nudge-guest-link:hover {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-reading-nudge-guest-dismiss {
+    color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .theme-reading-nudge-guest-dismiss:hover {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-profile-nav-btn {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-profile-nav-btn:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-profile-nav-btn-active {
+    background-color: #a06800;
+    color: #fff;
+  }
+
+  html[data-theme='dark'] .theme-profile-tab-btn {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-profile-tab-btn:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-profile-tab-btn-active {
+    background-color: #a06800;
+    color: #fff;
+  }
+
+  html[data-theme='dark'] .theme-logout-btn {
+    background-color: rgba(61, 36, 16, 0.65);
+    color: #d4c4a8;
+    border: 1px solid rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .theme-logout-btn:hover {
+    background-color: rgba(97, 79, 27, 0.55);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-dropdown-logout {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-dropdown-logout:hover {
+    background-color: rgba(61, 36, 16, 0.65);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .border-amber-50 {
+    border-color: rgba(194, 170, 99, 0.18);
+  }
+
+  html[data-theme='dark'] .theme-filter-clear-btn {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #d4c4a8;
+    border: 1px solid rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .theme-filter-clear-btn:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-narrator-icon-bg {
+    background-color: rgba(97, 79, 27, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-narrator-icon-bg.group-hover\:bg-stone-100:hover,
+  html[data-theme='dark'] .group:hover .theme-narrator-icon-bg {
+    background-color: rgba(97, 79, 27, 0.55);
+  }
+
+  html[data-theme='dark'] .theme-narrator-icon {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-view-tabs {
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .theme-view-tab {
+    background-color: rgba(42, 23, 8, 0.85);
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-view-tab:hover {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-view-tab-active {
+    background-color: #a06800;
+    color: #fff;
+  }
+
+  html[data-theme='dark'] .admin-shell {
+    background: linear-gradient(to bottom right, #1a0e04, #2a1708 45%, #1f1205);
+  }
+
+  html[data-theme='dark'] .admin-tab {
+    color: #b8a88a;
+  }
+
+  html[data-theme='dark'] .admin-tab:hover {
+    background-color: rgba(61, 36, 16, 0.65);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .admin-tab-active {
+    background-color: rgba(97, 79, 27, 0.55);
+    color: #ecd590;
+    border-color: #ecd590;
+  }
+
+  html[data-theme='dark'] .admin-search-btn {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #e8d5a8;
+    border: 1px solid rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .admin-search-btn:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-citation-item {
+    background-color: rgba(61, 36, 16, 0.9);
+    border-color: rgba(194, 170, 99, 0.28);
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .theme-citation-link {
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-citation-link:hover {
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-citation-raw {
+    color: #d4c4a8;
+    border-color: rgba(194, 170, 99, 0.35);
+  }
+
+  html[data-theme='dark'] .theme-citation-chip {
+    background-color: rgba(61, 36, 16, 0.9);
+    border-color: rgba(194, 170, 99, 0.28);
+    color: #ecd590;
+  }
+
+  html[data-theme='dark'] .theme-citation-chip:hover {
+    background-color: rgba(74, 44, 18, 0.95);
+    border-color: rgba(194, 170, 99, 0.45);
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .theme-citation-chip-num {
+    color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .hadith-card-status-read {
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.14), rgba(42, 23, 8, 0.55));
+    border-left-color: #34d399;
+  }
+
+  html[data-theme='dark'] .hadith-card-status-favorite {
+    background: linear-gradient(to right, rgba(244, 63, 94, 0.12), rgba(42, 23, 8, 0.55));
+    border-left-color: #fb7185;
+  }
+
+  html[data-theme='dark'] .hadith-card-status-both {
+    background: linear-gradient(to right, rgba(244, 63, 94, 0.1), rgba(16, 185, 129, 0.12), rgba(42, 23, 8, 0.55));
+    border-left-color: #fb7185;
+  }
+
+  html[data-theme='dark'] .border-gray-100 {
+    border-color: rgba(194, 170, 99, 0.18);
+  }
+
+  html[data-theme='dark'] .border-gray-300 {
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .bg-white\/80 {
+    background-color: rgba(42, 23, 8, 0.88);
+  }
+
+  html[data-theme='dark'] .bg-white\/90 {
+    background-color: rgba(42, 23, 8, 0.92);
+  }
+
+  html[data-theme='dark'] .bg-gray-100 {
+    background-color: rgba(61, 36, 16, 0.75);
+  }
+
+  html[data-theme='dark'] .text-gray-900 {
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .text-gray-800 {
+    color: #f0e0c0;
+  }
+
+  html[data-theme='dark'] .text-gray-700 {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .text-gray-600 {
+    color: #b8a88a;
+  }
+
+  html[data-theme='dark'] .text-gray-500 {
+    color: #a89878;
+  }
+
+  html[data-theme='dark'] .text-stone-900 {
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .text-stone-800 {
+    color: #f0e0c0;
+  }
+
+  html[data-theme='dark'] .text-stone-700 {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .text-stone-600 {
+    color: #b8a88a;
+  }
+
+  html[data-theme='dark'] .text-stone-500 {
+    color: #a89878;
+  }
+
+  html[data-theme='dark'] .text-amber-900,
+  html[data-theme='dark'] .text-amber-950 {
+    color: #e8d5a8;
+  }
+
+  html[data-theme='dark'] .text-amber-800,
+  html[data-theme='dark'] .text-amber-700 {
+    color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .text-emerald-700 {
+    color: #6ee7b7;
+  }
+
+  html[data-theme='dark'] .text-emerald-900\/60 {
+    color: rgba(167, 243, 208, 0.75);
+  }
+
+  html[data-theme='dark'] .text-amber-900\/60 {
+    color: rgba(232, 213, 168, 0.75);
+  }
+
+  html[data-theme='dark'] .border-amber-100,
+  html[data-theme='dark'] .border-green-100,
+  html[data-theme='dark'] .border-amber-200,
+  html[data-theme='dark'] .border-amber-200\/60,
+  html[data-theme='dark'] .border-amber-200\/70,
+  html[data-theme='dark'] .border-amber-200\/80 {
+    border-color: rgba(194, 170, 99, 0.25);
+  }
+
+  html[data-theme='dark'] .border-gray-200 {
+    border-color: rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .border-stone-900\/10 {
+    border-color: rgba(194, 170, 99, 0.15);
+  }
+
+  html[data-theme='dark'] .bg-amber-50,
+  html[data-theme='dark'] .bg-gray-50,
+  html[data-theme='dark'] .bg-amber-50\/60 {
+    background-color: rgba(42, 23, 8, 0.75);
+  }
+
+  html[data-theme='dark'] .bg-red-50 {
+    background-color: rgba(69, 10, 10, 0.45);
+    color: #fca5a5;
+  }
+
+  html[data-theme='dark'] .shadow-lg,
+  html[data-theme='dark'] .shadow-xl,
+  html[data-theme='dark'] .shadow-md,
+  html[data-theme='dark'] .shadow-sm,
+  html[data-theme='dark'] .shadow {
+    box-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.45),
+      0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  html[data-theme='dark'] .blog-content h1,
+  html[data-theme='dark'] .blog-content h2,
+  html[data-theme='dark'] .blog-content h3 {
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .blog-content p,
+  html[data-theme='dark'] .blog-content ul,
+  html[data-theme='dark'] .blog-content ol {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .blog-content strong {
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .blog-content blockquote {
+    color: #b8a88a;
+    border-color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .blog-content .footnotes {
+    border-color: rgba(194, 170, 99, 0.22);
+  }
+
+  html[data-theme='dark'] .blog-content code {
+    background-color: #3d2410;
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .admin-panel {
+    color: #d4c4a8;
+    background: transparent;
+  }
+
+  html[data-theme='dark'] .admin-panel h1,
+  html[data-theme='dark'] .admin-panel h2,
+  html[data-theme='dark'] .admin-panel h3 {
+    color: #f5e6c8;
+  }
+
+  html[data-theme='dark'] .admin-panel thead,
+  html[data-theme='dark'] .admin-panel thead.bg-gray-50 {
+    background-color: #2a1708;
+  }
+
+  html[data-theme='dark'] .admin-panel th {
+    color: #f0e0c0;
+  }
+
+  html[data-theme='dark'] .admin-panel td {
+    border-color: rgba(194, 170, 99, 0.18);
+  }
+
+  html[data-theme='dark'] .admin-panel .theme-input,
+  html[data-theme='dark'] .admin-panel input:not([type='checkbox']):not([type='radio']),
+  html[data-theme='dark'] .admin-panel select,
+  html[data-theme='dark'] .admin-panel textarea {
+    background-color: #2a1708;
+    border-color: rgba(194, 170, 99, 0.35);
+    color: #f5e6d3;
+  }
+
+  html[data-theme='dark'] .hadith-nav-bar {
+    background-color: #2a1708;
+    border-color: rgba(194, 170, 99, 0.28);
+  }
+
+  html[data-theme='dark'] .hadith-nav-btn:not(:disabled) {
+    color: #c2aa63;
+  }
+
+  html[data-theme='dark'] .hadith-nav-btn:not(:disabled):hover {
+    background-color: rgba(61, 36, 16, 0.85);
+    color: #e8d5a8;
+  }
+
+  html[data-theme='dark'] .hadith-nav-btn:disabled {
+    color: rgba(184, 168, 138, 0.35);
+  }
+
+  html[data-theme='dark'] .hadith-nav-counter {
+    color: #d4c4a8;
+  }
+
+  html[data-theme='dark'] .hadith-nav-position {
+    color: #c2aa63;
+  }
+
+  html[data-high-contrast='true'][data-theme='dark'] .content-container {
+    background: #1a0e04;
+  }
+
+  html[data-high-contrast='true'][data-theme='dark'] .bg-white,
+  html[data-high-contrast='true'][data-theme='dark'] .theme-card {
+    background: #2a1708;
+  }
+
+  .page-inner {
+    @apply pt-8;
+  }
+
+  /* Site header (logo) altı → sayfa başlığı arası (page-inner pt-8 yerine) */
+  .page-header-gap {
+    @apply -mt-8 pt-[1.33rem];
+  }
+
+  /* Anasayfa hero: content-container padding'ini iptal edip yalnızca header payı bırak */
+  .featuredHadith {
+    @apply -mt-14 min-[1100px]:-mt-[6.6rem] pt-14 min-[1100px]:pt-[6.6rem];
+  }
+
+  @media (min-width: 1024px) {
+    .featured-hadith-quote {
+      line-height: 4rem;
+    }
+
+    .featured-hadith-quote > span {
+      line-height: 4rem;
+    }
+  }
+
+  /* Admin panel — site ile uyumlu açık tema */
+  .admin-panel {
+    @apply text-gray-700;
+  }
+
+  .admin-panel h1,
+  .admin-panel h2,
+  .admin-panel h3 {
+    @apply text-gray-900;
+  }
+
+  .admin-panel thead,
+  .admin-panel thead.bg-gray-50 {
+    @apply bg-amber-50;
+  }
+
+  .admin-panel th {
+    @apply text-gray-800 font-semibold;
+  }
+
+  .admin-panel input:focus,
+  .admin-panel textarea:focus,
+  .admin-panel select:focus {
+    @apply ring-amber-500/30 border-amber-500 outline-none;
+  }
+
+  /* Anasayfa: header çizgisi — ortada #c2aa63, sağ/sol saydam */
+  .header-shimmer-line {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(194, 170, 99, 0.12) 18%,
+      rgba(194, 170, 99, 0.45) 38%,
+      #c2aa63 50%,
+      rgba(194, 170, 99, 0.45) 62%,
+      rgba(194, 170, 99, 0.12) 82%,
+      transparent 100%
+    );
+  }
+
+  .header-shimmer-line-bayram {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(34, 197, 94, 0.15) 18%,
+      rgba(34, 197, 94, 0.55) 38%,
+      rgba(134, 239, 172, 1) 50%,
+      rgba(34, 197, 94, 0.55) 62%,
+      rgba(34, 197, 94, 0.15) 82%,
+      transparent 100%
+    );
+  }
+
+  html[data-theme='dark'] .header-shimmer-line {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(194, 170, 99, 0.04) 18%,
+      rgba(194, 170, 99, 0.16) 38%,
+      rgba(194, 170, 99, 0.32) 50%,
+      rgba(194, 170, 99, 0.16) 62%,
+      rgba(194, 170, 99, 0.04) 82%,
+      transparent 100%
+    );
+  }
+
+  html[data-theme='dark'] .header-shimmer-line-bayram {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(52, 211, 153, 0.08) 18%,
+      rgba(52, 211, 153, 0.32) 38%,
+      #6ee7b7 50%,
+      rgba(52, 211, 153, 0.32) 62%,
+      rgba(52, 211, 153, 0.08) 82%,
+      transparent 100%
+    );
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .animate-light-sweep {
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 200, 80, 0.06) 40%,
+      rgba(255, 220, 120, 0.12) 50%,
+      rgba(255, 200, 80, 0.06) 60%,
+      transparent 80%
+    );
+    background-size: 200% 100%;
+    animation: light-sweep 2.4s ease-out forwards;
+  }
+
+  .blog-content h1,
+  .blog-content h2,
+  .blog-content h3 {
+    @apply font-islamic font-semibold text-gray-900 mt-6 mb-3;
+  }
+
+  .blog-content h3 {
+    @apply text-lg;
+  }
+
+  .blog-content p {
+    @apply text-gray-700 leading-relaxed mb-4;
+  }
+
+  .blog-content strong {
+    @apply font-semibold text-gray-900;
+  }
+
+  .blog-content em {
+    @apply italic;
+  }
+
+  .blog-content ul {
+    @apply list-disc list-outside pl-6 mb-4 text-gray-700 space-y-1;
+  }
+
+  .blog-content ol {
+    @apply list-decimal list-outside pl-6 mb-4 text-gray-700 space-y-1;
+  }
+
+  .blog-content li > p:only-child {
+    @apply inline mb-0;
+  }
+
+  .blog-content .footnotes {
+    @apply mt-8 pt-4 border-t border-amber-100 text-sm;
+  }
+
+  .blog-content .footnotes ol {
+    @apply list-decimal;
+  }
+
+  .blog-content sup a {
+    @apply no-underline font-medium;
+  }
+
+  .blog-content [id^='user-content-fn'],
+  .blog-content [id^='kaynak-'] {
+    scroll-margin-top: 6rem;
+  }
+
+  .blog-content a {
+    @apply text-amber-700 underline hover:text-amber-800;
+  }
+
+  .blog-content img {
+    @apply w-full rounded-xl shadow-md my-6;
+  }
+
+  .blog-content table {
+    @apply w-full border-collapse mb-6 text-sm;
+  }
+
+  .blog-content th,
+  .blog-content td {
+    @apply border border-amber-100 px-3 py-2 text-left;
+  }
+
+  .blog-content th {
+    @apply bg-amber-50 font-medium text-gray-900;
+  }
+
+  .blog-content blockquote {
+    @apply border-l-4 border-amber-400 pl-4 italic text-gray-600 my-4;
+  }
+
+  .blog-content code {
+    @apply bg-amber-50 px-1.5 py-0.5 rounded text-sm;
+  }
+
+  .blog-content pre {
+    @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm;
+  }
+
+  .blog-editor .ql-toolbar {
+    @apply rounded-t-lg border-gray-200 bg-gray-50;
+  }
+
+  .blog-editor .ql-container {
+    @apply rounded-b-lg border-gray-200 min-h-[280px] text-sm;
+  }
+}

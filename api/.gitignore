@@ -1,0 +1,6 @@
+/vendor/
+/config/.env
+/config/.env.*
+!/config/.env.example
+/database/exports/*.json
+!/database/exports/.gitkeep

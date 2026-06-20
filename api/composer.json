@@ -1,0 +1,13 @@
+{
+  "name": "hadislerimiz/api",
+  "description": "Hadislerimiz.com REST API",
+  "require": {
+    "php": ">=8.1",
+    "firebase/php-jwt": "^6.10"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

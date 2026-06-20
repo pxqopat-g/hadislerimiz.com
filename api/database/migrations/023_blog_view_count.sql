@@ -1,0 +1,2 @@
+ALTER TABLE blog_posts
+  ADD COLUMN view_count INT UNSIGNED NOT NULL DEFAULT 0 AFTER category_id;

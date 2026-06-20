@@ -1,0 +1,13 @@
+# JSON export dosyalarına doğrudan erişimi engelle
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(json)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# import_content yalnızca CLI
+<Files "import_content.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Files>

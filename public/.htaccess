@@ -1,0 +1,29 @@
+RewriteEngine On
+
+# Standart adres: www.hadislerimiz.com
+RewriteCond %{HTTP_HOST} ^hadislerimiz\.com$ [NC]
+RewriteRule ^(.*)$ https://www.hadislerimiz.com/$1 [R=301,L]
+
+RewriteBase /
+
+# Bot prerender: arama/sosyal medya botlarini dolu HTML uretimine yonlendir.
+# Gercek kullanicilar index.html (SPA) almaya devam eder.
+RewriteCond %{HTTP_USER_AGENT} (googlebot|bingbot|yandex|duckduckbot|baiduspider|applebot|facebookexternalhit|facebot|twitterbot|linkedinbot|slackbot|telegrambot|whatsapp|discordbot|pinterest|redditbot|embedly|quora\ link\ preview|outbrain|vkshare|w3c_validator|google-inspectiontool|petalbot|semrushbot|ahrefsbot) [NC]
+RewriteRule ^ - [E=ISBOT:1]
+
+# Ana sayfa (kok dizin oldugu icin -d kontrolune takilmadan ayrica ele alinir).
+RewriteCond %{ENV:ISBOT} =1
+RewriteRule ^$ /prerender.php [L]
+
+# Diger SPA route'lari: yalnizca var olmayan dosya/dizin istekleri prerender'a gider;
+# statik dosyalar (assets, sitemap, robots, gorseller) dogrudan sunulur.
+RewriteCond %{ENV:ISBOT} =1
+RewriteCond %{REQUEST_URI} !^/prerender\.php$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /prerender.php [L]
+
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
