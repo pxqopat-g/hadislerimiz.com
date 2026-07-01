@@ -10,6 +10,7 @@ import { ReadingNudgeBanner } from './components/Auth/ReadingNudgeBanner';
 import { SpecialDayBanner } from './components/Calendar/SpecialDayBanner';
 import { PageShell } from './components/PageShell/PageShell';
 import { HadithStatusProvider } from './contexts/HadithStatusContext';
+import { HomeBlogSection } from './components/Blog/HomeBlogSection';
 
 const FALLBACK_HERO = {
   text: 'En hayırlınız, ahlakı en güzel olanınızdır.',
@@ -119,6 +120,8 @@ export default function App() {
             </div>
           </HadithStatusProvider>
         </section>
+
+        <HomeBlogSection />
 
         <ResourceLists />
       </PageShell>

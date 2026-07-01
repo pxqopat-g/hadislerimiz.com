@@ -1,79 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Calendar, ChevronLeft, ChevronRight, Eye, User } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { breadcrumbJsonLd } from '../utils/seoJsonLd';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { PageShell } from '../components/PageShell/PageShell';
+import { BlogPostCard } from '../components/Blog/BlogPostCard';
 import { getBlogPosts, getBlogCategories } from '../services/blogService';
 import type { BlogCategory, BlogPost } from '../types/api';
-
-function formatDate(value: string | null): string {
-  if (!value) return '';
-  return new Date(value).toLocaleDateString('tr-TR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
-
-function PostCard({ post }: { post: BlogPost }) {
-  return (
-    <article className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-      {post.cover_image && (
-        <img
-          src={post.cover_image}
-          alt={post.title}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-48 object-cover"
-        />
-      )}
-      <div className="p-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
-          {post.published_at && (
-            <p className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-              <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-            </p>
-          )}
-          {post.author_name && (
-            <p className="flex items-center gap-1">
-              <User className="w-3.5 h-3.5" />
-              {post.author_name}
-            </p>
-          )}
-          {typeof post.view_count === 'number' && post.view_count > 0 && (
-            <p className="flex items-center gap-1">
-              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-              {post.view_count.toLocaleString('tr-TR')}
-            </p>
-          )}
-        </div>
-        {post.category_name && post.category_slug && (
-          <Link
-            to={`/blog?kategori=${encodeURIComponent(post.category_slug)}`}
-            className="inline-block text-xs font-medium text-amber-700 hover:underline mb-2"
-          >
-            {post.category_name}
-          </Link>
-        )}
-        <h2 className="text-lg font-islamic font-semibold text-gray-900 mb-2">
-          <Link to={`/blog/${post.slug}`} className="hover:text-amber-700 transition-colors">
-            {post.title}
-          </Link>
-        </h2>
-        {post.excerpt && <p className="text-sm text-gray-600 line-clamp-3">{post.excerpt}</p>}
-        <Link
-          to={`/blog/${post.slug}`}
-          className="inline-block mt-4 text-sm font-medium text-amber-700 hover:text-amber-800"
-        >
-          Devamını oku →
-        </Link>
-      </div>
-    </article>
-  );
-}
 
 export function BlogList() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -164,7 +98,7 @@ export function BlogList() {
         <>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
+              <BlogPostCard key={post.id} post={post} />
             ))}
           </div>
 

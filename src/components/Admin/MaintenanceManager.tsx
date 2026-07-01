@@ -30,12 +30,16 @@ function TaskCard({
 }) {
   const [applyDb, setApplyDb] = useState(true);
   const [updateContent, setUpdateContent] = useState(false);
+  const [dryRun, setDryRun] = useState(false);
 
   const handleRun = () => {
     const options: Record<string, boolean> = {};
     if (task.id === 'sync-from-ks') {
       options.apply_db = applyDb;
       options.update_content = updateContent;
+    }
+    if (task.id === 'cleanup-empty-tags') {
+      options.dry_run = dryRun;
     }
     onRun(task, options);
   };
@@ -83,6 +87,20 @@ function TaskCard({
               className="theme-checkbox"
             />
             Hadis metnini de güncelle
+          </label>
+        </div>
+      )}
+
+      {task.id === 'cleanup-empty-tags' && (
+        <div className="flex flex-wrap gap-4 mb-4 text-sm">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={dryRun}
+              onChange={(e) => setDryRun(e.target.checked)}
+              className="theme-checkbox"
+            />
+            Önizleme (silmeden)
           </label>
         </div>
       )}
@@ -137,6 +155,9 @@ export function MaintenanceManager() {
       'generate-sitemap': 'Sitemap ve robots.txt üretilsin mi?',
       'rebuild-narrator-links': 'Nakleden etiket bağlantıları yeniden oluşturulsun mu?',
       'fix-narrator-honorifics': 'Nakleden unvanları düzeltilsin mi?',
+      'cleanup-empty-tags': options.dry_run
+        ? 'Boş nakleden ve kaynaklar listelensin mi? (silme yapılmayacak)'
+        : 'Hadis bağlantısı olmayan boş nakleden ve kaynak etiketleri silinsin mi?',
       'sync-from-ks': options.apply_db
         ? 'ks.txt senkronu çalıştırılsın ve MySQL güncellensin mi?'
         : 'ks.txt senkronu yalnızca export dosyalarına yazılsın mı?',
@@ -207,6 +228,16 @@ export function MaintenanceManager() {
                 {status.environment.ks_txt_exists ? 'Mevcut' : 'Bulunamadı'}
               </p>
             </div>
+            {status.environment.empty_tags_preview && (
+              <div className="rounded-lg bg-gray-50 p-3 sm:col-span-2 lg:col-span-3">
+                <p className="text-gray-500 text-xs">Temizlenebilir boş etiketler</p>
+                <p className="font-medium text-sm">
+                  {status.environment.empty_tags_preview.narrators.toLocaleString('tr-TR')} nakleden ·{' '}
+                  {status.environment.empty_tags_preview.books.toLocaleString('tr-TR')} kitap ·{' '}
+                  {status.environment.empty_tags_preview.collections.toLocaleString('tr-TR')} koleksiyon
+                </p>
+              </div>
+            )}
           </div>
         )}
 

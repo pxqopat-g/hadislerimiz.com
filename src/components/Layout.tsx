@@ -4,7 +4,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { BayramSiteBanner } from './Calendar/BayramSiteBanner';
 import { TodayReligiousEventsProvider, useTodayReligiousEvents } from '../hooks/useTodayReligiousEvents';
-import { AccessibilityProvider } from './Accessibility/AccessibilityProvider';
+import { AccessibilityProvider, useAccessibility } from './Accessibility/AccessibilityProvider';
 import { AccessibilityToolbar } from './Accessibility/AccessibilityToolbar';
 import { consumeSkipScrollTop } from '../services/readingResumeService';
 
@@ -19,6 +19,8 @@ function ScrollToTop() {
 
 function LayoutContent() {
   const { isBayramDay } = useTodayReligiousEvents();
+  const { settings } = useAccessibility();
+  const applyBayramTheme = isBayramDay && settings.siteTheme === 'classic';
 
   return (
     <>
@@ -32,7 +34,7 @@ function LayoutContent() {
       <Header />
       <main
         id="main-content"
-        className={`content-container overflow-x-hidden max-w-[100vw] ${isBayramDay ? 'bayram-theme' : ''}`}
+        className={`content-container overflow-x-hidden max-w-[100vw] ${applyBayramTheme ? 'bayram-theme' : ''}`}
       >
         <BayramSiteBanner />
         <Outlet />

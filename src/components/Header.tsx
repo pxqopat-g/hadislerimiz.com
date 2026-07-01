@@ -9,6 +9,7 @@ import { SearchBar } from './Search/SearchBar';
 import { siteConfig } from '../constants/siteConfig';
 import { useHeaderScroll } from '../hooks/useHeaderScroll';
 import { useTodayReligiousEvents } from '../hooks/useTodayReligiousEvents';
+import { useAccessibility } from './Accessibility/AccessibilityProvider';
 import type { HeaderColorTheme, HeaderVariant } from './Navigation/headerVariant';
 
 export function Header() {
@@ -16,8 +17,10 @@ export function Header() {
   const isScrolled = useHeaderScroll();
   const location = useLocation();
   const { isBayramDay } = useTodayReligiousEvents();
+  const { settings } = useAccessibility();
+  const isIslamicTheme = settings.siteTheme === 'islamic';
 
-  const colorTheme: HeaderColorTheme = isBayramDay ? 'bayram' : 'default';
+  const colorTheme: HeaderColorTheme = isIslamicTheme || isBayramDay ? 'bayram' : 'default';
   const isHome = location.pathname === '/';
   const variant: HeaderVariant = isScrolled ? 'compact' : isHome ? 'hero' : 'default';
   const isCompact = variant === 'compact';
@@ -49,14 +52,18 @@ export function Header() {
       ? 'text-lg xl:text-xl group-hover:text-green-700'
       : 'text-lg xl:text-xl group-hover:text-amber-700';
 
-  const titleColorClass = isHero
-    ? isBayram
-      ? 'text-green-50 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]'
-      : 'text-amber-50 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]'
-    : 'text-gray-900';
+  const titleColorClass = isIslamicTheme
+    ? isHero
+      ? 'site-title-gold'
+      : 'site-title-gold site-title-gold--on-light'
+    : isHero
+      ? isBayram
+        ? 'text-green-50 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]'
+        : 'text-amber-50 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]'
+      : 'text-gray-900';
 
   const shimmerLineClass = `h-px pointer-events-none header-shimmer-line ${
-    isBayram ? 'header-shimmer-line-bayram' : ''
+    isBayram && !isIslamicTheme ? 'header-shimmer-line-bayram' : ''
   }`;
 
   return (

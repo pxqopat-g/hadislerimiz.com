@@ -72,12 +72,15 @@
         try {
           var raw = localStorage.getItem('hadislerimiz-a11y');
           var dark = false;
+          var siteTheme = 'classic';
           if (raw) {
             var s = JSON.parse(raw);
             dark = !!s.darkMode;
+            if (s.siteTheme === 'islamic') siteTheme = 'islamic';
           } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
             dark = true;
           }
+          document.documentElement.dataset.siteTheme = siteTheme;
           if (dark) document.documentElement.dataset.theme = 'dark';
         } catch (e) {}
       })();

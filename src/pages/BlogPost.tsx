@@ -6,6 +6,7 @@ import { breadcrumbJsonLd } from '../utils/seoJsonLd';
 import { PageShell } from '../components/PageShell/PageShell';
 import { BlogContent } from '../components/Blog/BlogContent';
 import { ShareMenu } from '../components/ShareMenu';
+import { ImageLightbox, type LightboxImage } from '../components/ImageLightbox';
 import { getBlogPost, recordBlogView } from '../services/blogService';
 import type { BlogPost } from '../types/api';
 
@@ -34,6 +35,7 @@ export function BlogPostPage() {
   const [post, setPost] = useState<(BlogPost & { content: string }) | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [coverLightbox, setCoverLightbox] = useState<LightboxImage | null>(null);
 
   useEffect(() => {
     if (!slug) return;
@@ -171,15 +173,25 @@ export function BlogPostPage() {
         </header>
 
         {post.cover_image && (
-          <img
-            src={post.cover_image}
-            alt={post.title}
-            decoding="async"
-            className="w-full rounded-xl shadow-lg mb-8 max-h-96 object-cover"
-          />
+          <button
+            type="button"
+            onClick={() =>
+              setCoverLightbox({ src: post.cover_image!, alt: post.title })
+            }
+            className="block w-full mb-8 rounded-xl overflow-hidden shadow-lg cursor-zoom-in group text-left"
+            aria-label={`${post.title} — büyütmek için tıklayın`}
+          >
+            <img
+              src={post.cover_image}
+              alt={post.title}
+              decoding="async"
+              className="w-full max-h-96 object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+            />
+          </button>
         )}
 
         <BlogContent content={post.content} />
+        <ImageLightbox image={coverLightbox} onClose={() => setCoverLightbox(null)} />
       </article>
     </PageShell>
   );

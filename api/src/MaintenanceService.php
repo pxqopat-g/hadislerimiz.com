@@ -45,15 +45,23 @@ TXT;
     {
         $ks = KsPathResolver::resolve();
 
+        $environment = [
+            'export_dir_exists' => is_dir($this->exportDir),
+            'httpdocs_exists' => is_dir($this->httpdocsDir),
+            'ks_txt_path' => $ks['path'],
+            'ks_txt_exists' => $ks['exists'],
+            'hadith_export_count' => $this->countJsonRows('hadiths.json'),
+            'tag_export_count' => $this->countJsonRows('hadith_tags.json'),
+        ];
+
+        try {
+            $environment['empty_tags_preview'] = (new EmptyTagCleaner(Database::connection()))->countCandidates();
+        } catch (\Throwable) {
+            $environment['empty_tags_preview'] = null;
+        }
+
         return [
-            'environment' => [
-                'export_dir_exists' => is_dir($this->exportDir),
-                'httpdocs_exists' => is_dir($this->httpdocsDir),
-                'ks_txt_path' => $ks['path'],
-                'ks_txt_exists' => $ks['exists'],
-                'hadith_export_count' => $this->countJsonRows('hadiths.json'),
-                'tag_export_count' => $this->countJsonRows('hadith_tags.json'),
-            ],
+            'environment' => $environment,
             'tasks' => $this->taskDefinitions($ks),
         ];
     }
@@ -71,6 +79,7 @@ TXT;
                 'generate-sitemap' => $this->runGenerateSitemap($logs),
                 'rebuild-narrator-links' => $this->runRebuildNarratorLinks($logs),
                 'fix-narrator-honorifics' => $this->runFixNarratorHonorifics($logs),
+                'cleanup-empty-tags' => $this->runCleanupEmptyTags($options, $logs),
                 'sync-from-ks' => $this->runSyncFromKs($options, $logs),
                 default => throw new \InvalidArgumentException("Bilinmeyen bakım işlemi: $taskId"),
             };
@@ -170,6 +179,47 @@ TXT;
      * @param list<string> $logs
      * @return array<string, mixed>
      */
+    private function runCleanupEmptyTags(array $options, array &$logs): array
+    {
+        $dryRun = ! empty($options['dry_run']);
+        $pdo = Database::connection();
+        $cleaner = new EmptyTagCleaner($pdo, $this->exportDir);
+        $candidates = $cleaner->findCandidates();
+        $result = $cleaner->run(['dry_run' => $dryRun]);
+
+        $logs[] = 'Boş nakleden: ' . count($candidates['narrators']);
+        $logs[] = 'Boş kitap/bölüm: ' . count($candidates['books']);
+        $logs[] = 'Boş koleksiyon: ' . count($candidates['collections']);
+
+        foreach (['narrators' => 'Nakleden', 'books' => 'Kitap', 'collections' => 'Koleksiyon'] as $key => $label) {
+            foreach (array_slice($candidates[$key], 0, 20) as $row) {
+                $logs[] = sprintf('  [%s] #%d %s (%s)', $label, $row['id'], $row['name'], $row['slug']);
+            }
+            $remaining = count($candidates[$key]) - 20;
+            if ($remaining > 0) {
+                $logs[] = "  ... ve {$remaining} kayıt daha";
+            }
+        }
+
+        if ($dryRun) {
+            $logs[] = 'Önizleme modu — silme yapılmadı.';
+        } else {
+            $logs[] = 'Silinen nakleden: ' . $result['deleted_narrators'];
+            $logs[] = 'Silinen kitap: ' . $result['deleted_books'];
+            $logs[] = 'Silinen koleksiyon: ' . $result['deleted_collections'];
+            if (is_dir($this->exportDir)) {
+                $logs[] = 'exports/hadith_tags.json güncellendi.';
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param array<string, mixed> $options
+     * @param list<string> $logs
+     * @return array<string, mixed>
+     */
     private function runSyncFromKs(array $options, array &$logs): array
     {
         if (! is_dir($this->exportDir)) {
@@ -243,6 +293,18 @@ TXT;
                 'danger' => 'medium',
                 'can_run' => true,
                 'blocked_reason' => null,
+            ],
+            [
+                'id' => 'cleanup-empty-tags',
+                'name' => 'Boş Nakleden ve Kaynakları Temizle',
+                'description' => 'Hadis bağlantısı olmayan nakleden, kitap ve koleksiyon etiketlerini siler. Alt kitabı veya atıf kaydı olan koleksiyonlara dokunmaz; rezin gibi gizli koleksiyonları korur.',
+                'script' => 'api/database/cleanup_empty_tags.php --apply-db',
+                'danger' => 'medium',
+                'can_run' => true,
+                'blocked_reason' => null,
+                'options' => [
+                    'dry_run' => ['type' => 'boolean', 'label' => 'Önizleme (silmeden)', 'default' => false],
+                ],
             ],
             [
                 'id' => 'sync-from-ks',

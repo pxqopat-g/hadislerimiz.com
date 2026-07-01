@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Accessibility, Type, Contrast, RotateCcw, X, Moon, Sun } from 'lucide-react';
-import { useAccessibility, type FontScale } from './AccessibilityProvider';
+import { Accessibility, Type, Contrast, RotateCcw, X, Moon, Sun, Palette } from 'lucide-react';
+import { useAccessibility, type FontScale, type SiteTheme } from './AccessibilityProvider';
 
 const FONT_OPTIONS: { value: FontScale; label: string }[] = [
   { value: 'normal', label: 'Normal' },
@@ -8,9 +8,21 @@ const FONT_OPTIONS: { value: FontScale; label: string }[] = [
   { value: 'xlarge', label: 'Çok Büyük' },
 ];
 
+const THEME_OPTIONS: { value: SiteTheme; label: string }[] = [
+  { value: 'classic', label: 'Klasik' },
+  { value: 'islamic', label: 'İslami' },
+];
+
 export function AccessibilityToolbar() {
-  const { settings, setFontScale, toggleHighContrast, toggleReduceMotion, toggleDarkMode, resetSettings } =
-    useAccessibility();
+  const {
+    settings,
+    setFontScale,
+    setSiteTheme,
+    toggleHighContrast,
+    toggleReduceMotion,
+    toggleDarkMode,
+    resetSettings,
+  } = useAccessibility();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -67,6 +79,32 @@ export function AccessibilityToolbar() {
                   className={`flex-1 px-2 py-1.5 text-xs rounded-lg border transition-colors ${
                     settings.fontScale === opt.value
                       ? 'bg-amber-600 text-white border-amber-600'
+                      : 'bg-white text-gray-700 border-gray-200 hover:bg-amber-50'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+              <Palette className="w-4 h-4" aria-hidden="true" />
+              Görünüm Teması
+            </legend>
+            <div className="flex gap-1">
+              {THEME_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setSiteTheme(opt.value)}
+                  aria-pressed={settings.siteTheme === opt.value}
+                  className={`flex-1 px-2 py-1.5 text-xs rounded-lg border transition-colors ${
+                    settings.siteTheme === opt.value
+                      ? opt.value === 'islamic'
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-amber-600 text-white border-amber-600'
                       : 'bg-white text-gray-700 border-gray-200 hover:bg-amber-50'
                   }`}
                 >

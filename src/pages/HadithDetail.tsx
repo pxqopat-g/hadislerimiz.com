@@ -33,6 +33,8 @@ import type { HadithExportFormat } from '../components/ExportMenu';
 import { exportToCSV, exportToJSON, exportToTXT } from '../utils/exportUtils';
 import { exportHadithsToPDF, hadithToPdfItem } from '../utils/hadithPdfExport';
 import { hadithPath } from '../utils/hadithUrl';
+import { hadithListItemName, hadithPageTitle } from '../utils/hadithSeo';
+import { relatedHadithItemListJsonLd } from '../utils/seoJsonLd';
 import { categoryPath } from '../services/categoryService';
 
 export function HadithDetail() {
@@ -57,14 +59,15 @@ export function HadithDetail() {
     if (saved) dismissHadithResumeForSession(saved.updatedAt);
     navigate('/hadisler', { state: { skipHadithResumePrompt: true } });
   };
-
-  const narratorLabel = hadith ? formatNarrator(hadith.narrator, hadith.narrator_honorific) : null;
   const canonicalPath = hadith
     ? (hadith.slug ? `/hadisler/${hadith.id}/${hadith.slug}` : `/hadisler/${hadith.id}`)
     : (id ? `/hadisler/${id}` : undefined);
 
+  const pageTitle = hadith ? hadithPageTitle(hadith) : 'Hadis Detayı';
+  const listItemName = hadith ? hadithListItemName(hadith) : '';
+
   useSEO({
-    title: hadith ? `${narratorLabel ?? hadith.narrator} - Hadis` : 'Hadis Detayı',
+    title: pageTitle,
     description: hadith
       ? hadith.content.slice(0, 160)
       : 'Hadis-i şerif detay sayfası.',
@@ -74,11 +77,11 @@ export function HadithDetail() {
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: `${narratorLabel ?? hadith.narrator} - Hadis`,
+        headline: pageTitle,
         description: hadith.content.slice(0, 160),
         ...(hadith.explanation ? { articleBody: hadith.explanation } : {}),
         image: 'https://www.hadislerimiz.com/pictures/og-default.png',
-        author: { '@type': 'Person', name: narratorLabel ?? hadith.narrator },
+        author: { '@type': 'Person', name: listItemName },
         publisher: {
           '@type': 'Organization',
           name: 'Hadislerimiz.com',
@@ -103,23 +106,13 @@ export function HadithDetail() {
           {
             '@type': 'ListItem',
             position: hadith.category_name && hadith.category_slug ? 4 : 3,
-            name: narratorLabel ?? hadith.narrator,
+            name: listItemName,
             item: `https://www.hadislerimiz.com${canonicalPath ?? ''}`,
           },
         ],
       },
       ...(related.length > 0
-        ? [{
-            '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            name: 'İlgili Hadisler',
-            itemListElement: related.map((r, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              url: `https://www.hadislerimiz.com${hadithPath(r)}`,
-              name: r.content.slice(0, 100),
-            })),
-          }]
+        ? [relatedHadithItemListJsonLd(related, (r) => `https://www.hadislerimiz.com${hadithPath(r)}`)]
         : []),
     ] : undefined,
   });

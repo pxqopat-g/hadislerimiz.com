@@ -1496,6 +1496,306 @@
       transparent 100%
     );
   }
+
+  /* --- İslami tema: altın kabartma başlık --- */
+  .site-title-gold {
+    font-family: 'Allura', cursive;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    background: linear-gradient(
+      180deg,
+      #fff8dc 0%,
+      #f0d78c 22%,
+      #c9a227 48%,
+      #8b6914 72%,
+      #f5e6a3 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 2px rgba(201, 162, 39, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  }
+
+  html[data-site-theme='islamic'] .site-title-gold--on-light {
+    filter: drop-shadow(0 1px 1px rgba(201, 162, 39, 0.35)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+  }
+
+  /* Girih desen katmanı */
+  html[data-site-theme='islamic'] {
+    --islamic-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.35' opacity='0.12'%3E%3Cpath d='M0 40h80M40 0v80M0 0l80 80M80 0L0 80'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] {
+    --islamic-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.4' opacity='0.08'%3E%3Cpath d='M0 40h80M40 0v80M0 0l80 80M80 0L0 80'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* İslami tema — açık mod */
+  html[data-site-theme='islamic'] .content-container {
+    background-color: #f0f7f2;
+    background-image: var(--islamic-pattern), linear-gradient(to bottom right, #f0f7f2, #e8f5e9 45%, #ecfdf5);
+    background-size: 80px 80px, 100% 100%;
+  }
+
+  html[data-site-theme='islamic'] .theme-card {
+    @apply bg-gradient-to-br from-white via-emerald-50/40 to-emerald-100/30 border-emerald-200/70;
+  }
+
+  html[data-site-theme='islamic'] .theme-panel {
+    @apply bg-white/95 border-emerald-200/80;
+  }
+
+  html[data-site-theme='islamic'] .theme-card-soft {
+    @apply bg-emerald-50 border-emerald-100/80;
+  }
+
+  html[data-site-theme='islamic'] .theme-btn-soft {
+    @apply border-emerald-200/80 text-emerald-900 bg-emerald-50/50 hover:bg-emerald-100 hover:border-emerald-300;
+  }
+
+  html[data-site-theme='islamic'] .theme-select {
+    @apply border-emerald-200/80;
+  }
+
+  html[data-site-theme='islamic'] .theme-section-title {
+    @apply text-emerald-950;
+  }
+
+  html[data-site-theme='islamic'] .theme-list-link {
+    @apply text-gray-700 hover:text-emerald-900 hover:bg-emerald-100/60;
+  }
+
+  html[data-site-theme='islamic'] .theme-chip {
+    @apply text-emerald-900 bg-emerald-100/70 hover:bg-emerald-200/70;
+  }
+
+  html[data-site-theme='islamic'] .theme-card-divider {
+    @apply border-emerald-200/60;
+  }
+
+  html[data-site-theme='islamic'] .theme-card-icon-bg {
+    @apply bg-emerald-200/50;
+  }
+
+  html[data-site-theme='islamic'] .theme-card-icon {
+    @apply text-emerald-800;
+  }
+
+  html[data-site-theme='islamic'] .theme-count-badge {
+    @apply text-emerald-800 bg-emerald-100/80;
+  }
+
+  html[data-site-theme='islamic'] .nav-link {
+    @apply hover:text-emerald-700 hover:bg-emerald-50/80;
+  }
+
+  html[data-site-theme='islamic'] .nav-link-active {
+    @apply bg-emerald-50 text-emerald-800;
+  }
+
+  html[data-site-theme='islamic'] .nav-link-icon-active {
+    @apply text-emerald-600;
+  }
+
+  html[data-site-theme='islamic'] .nav-link-text-active {
+    @apply text-emerald-800;
+  }
+
+  html[data-site-theme='islamic'] .theme-dropdown-item {
+    @apply hover:bg-emerald-50;
+  }
+
+  html[data-site-theme='islamic'] .theme-dropdown-item-active {
+    @apply bg-emerald-50 text-emerald-800;
+  }
+
+  html[data-site-theme='islamic'] .theme-separator-line {
+    @apply bg-emerald-400/50;
+  }
+
+  html[data-site-theme='islamic'] .theme-separator-dot {
+    @apply bg-amber-400 shadow-[0_0_10px_rgba(212,175,55,0.7)];
+  }
+
+  html[data-site-theme='islamic'] .theme-citation-link {
+    @apply text-emerald-800 hover:text-emerald-950;
+  }
+
+  html[data-site-theme='islamic'] .theme-citation-chip {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 hover:border-emerald-300;
+  }
+
+  html[data-site-theme='islamic'] .theme-citation-chip-num {
+    @apply text-emerald-700;
+  }
+
+  html[data-site-theme='islamic'] .theme-filter-panel {
+    @apply border-emerald-100;
+  }
+
+  html[data-site-theme='islamic'] .theme-page-toolbar {
+    @apply border-emerald-100;
+  }
+
+  html[data-site-theme='islamic'] .theme-hadith-divider {
+    @apply border-emerald-100;
+  }
+
+  html[data-site-theme='islamic'] .source-cover-card {
+    @apply border-emerald-100 hover:border-emerald-300;
+  }
+
+  html[data-site-theme='islamic'] .source-cover-card h3 {
+    @apply group-hover:text-emerald-800;
+  }
+
+  html[data-site-theme='islamic'] .header-shimmer-line {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(13, 79, 60, 0.1) 18%,
+      rgba(201, 162, 39, 0.35) 38%,
+      #c9a227 50%,
+      rgba(201, 162, 39, 0.35) 62%,
+      rgba(13, 79, 60, 0.1) 82%,
+      transparent 100%
+    );
+  }
+
+  html[data-site-theme='islamic'] header:not(.bg-transparent) {
+    @apply border-emerald-100;
+  }
+
+  /* İslami hero arka planları */
+  .featured-hadith-bg-islamic {
+    background: linear-gradient(to bottom right, #0a1f17, #0d2818 45%, #061510) !important;
+  }
+
+  .featured-hadith-bg-islamic-light {
+    background: linear-gradient(to bottom right, #0d4f3c, #145a32 45%, #0a3d2e) !important;
+  }
+
+  .featured-hadith-aurora-islamic-1 {
+    background: radial-gradient(circle at center, rgba(201, 162, 39, 0.45), transparent 60%) !important;
+  }
+
+  .featured-hadith-aurora-islamic-2 {
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.32), transparent 65%) !important;
+  }
+
+  .featured-hadith-aurora-islamic-3 {
+    background: radial-gradient(circle at center, rgba(16, 120, 80, 0.35), transparent 70%) !important;
+  }
+
+  .featured-hadith-fade-islamic {
+    background: linear-gradient(to top, rgba(6, 21, 16, 0.88), transparent) !important;
+  }
+
+  /* İslami tema — koyu mod */
+  html[data-site-theme='islamic'][data-theme='dark'] body {
+    background-color: #061510;
+    color: #e8f0ea;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .content-container {
+    background-color: #0a1f17;
+    background-image: var(--islamic-pattern), linear-gradient(to bottom right, #0a1f17, #0d2818 45%, #061510);
+    background-size: 80px 80px, 100% 100%;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .bg-white {
+    background-color: #122a1f;
+    color: #e8f0ea;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .bg-white\/95 {
+    background-color: rgba(18, 42, 31, 0.95);
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] header:not(.bg-transparent) {
+    border-color: rgba(201, 162, 39, 0.22);
+    background-color: rgba(18, 42, 31, 0.95);
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] footer {
+    background: linear-gradient(to bottom right, #061510, #0a1f17);
+    color: #b8d4c4;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-card,
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-panel,
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-card-soft {
+    background: linear-gradient(to bottom right, #163d2b, #122a1f 55%, #0d1f17);
+    border-color: rgba(201, 162, 39, 0.28);
+    color: #e8f0ea;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-btn-soft,
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-chip {
+    background-color: rgba(22, 61, 43, 0.85);
+    border-color: rgba(201, 162, 39, 0.35);
+    color: #f0d78c;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-btn-soft:hover,
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-chip:hover {
+    background-color: rgba(30, 80, 55, 0.95);
+    color: #fff8dc;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-section-title {
+    color: #d4af37;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-list-link {
+    color: #b8d4c4;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-list-link:hover {
+    color: #f0d78c;
+    background-color: rgba(201, 162, 39, 0.1);
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-card-divider {
+    border-color: rgba(201, 162, 39, 0.2);
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .nav-link-active {
+    background-color: rgba(201, 162, 39, 0.12);
+    color: #f0d78c;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .source-cover-card {
+    background-color: #122a1f;
+    border-color: rgba(201, 162, 39, 0.2);
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .source-cover-card h3 {
+    color: #e8f0ea;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .dark-panel {
+    background-color: #122a1f;
+    border-color: rgba(201, 162, 39, 0.28);
+    color: #e8f0ea;
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .header-shimmer-line {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(201, 162, 39, 0.06) 18%,
+      rgba(201, 162, 39, 0.2) 38%,
+      rgba(201, 162, 39, 0.4) 50%,
+      rgba(201, 162, 39, 0.2) 62%,
+      rgba(201, 162, 39, 0.06) 82%,
+      transparent 100%
+    );
+  }
+
+  html[data-site-theme='islamic'][data-theme='dark'] .theme-hadith-summary-card {
+    background: linear-gradient(to bottom right, #163d2b, #122a1f 55%, #0d1f17);
+    border-color: rgba(201, 162, 39, 0.28);
+  }
 }
 
 @layer utilities {
@@ -1592,6 +1892,15 @@
   .blog-content [id^='user-content-fn'],
   .blog-content [id^='kaynak-'] {
     scroll-margin-top: 6rem;
+  }
+
+  .blog-content img[data-zoomable] {
+    cursor: zoom-in;
+    transition: transform 0.2s;
+  }
+
+  .blog-content img[data-zoomable]:hover {
+    transform: scale(1.02);
   }
 
   .blog-content a {

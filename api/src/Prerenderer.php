@@ -155,9 +155,10 @@ final class Prerenderer
 
         $citations = CitationHelper::forHadith($this->pdo, $id);
         $narratorLabel = $this->formatNarrator((string) $hadith['narrator'], $hadith['narrator_honorific'] ?? null);
+        $listItemName = $this->hadithListItemName($hadith);
         $source = $this->buildSourceLabel($citations, (string) ($hadith['source_raw'] ?? $hadith['source'] ?? ''));
 
-        $title = $narratorLabel . ' - Hadis';
+        $title = $this->hadithPageTitle($hadith);
         $description = $this->clip((string) $hadith['content'], 160);
 
         $breadcrumb = [
@@ -170,7 +171,7 @@ final class Prerenderer
                 'path' => '/hadisler/kategori/' . $hadith['category_slug'],
             ];
         }
-        $breadcrumb[] = ['name' => $narratorLabel, 'path' => $canonicalPath];
+        $breadcrumb[] = ['name' => $listItemName, 'path' => $canonicalPath];
 
         $explanation = trim((string) ($hadith['explanation'] ?? ''));
 
@@ -203,7 +204,7 @@ final class Prerenderer
             $articleLd['articleBody'] = $explanation;
         }
         $articleLd['image'] = self::DEFAULT_IMAGE;
-        $articleLd['author'] = ['@type' => 'Person', 'name' => $narratorLabel];
+        $articleLd['author'] = ['@type' => 'Person', 'name' => $listItemName];
         $articleLd['publisher'] = [
             '@type' => 'Organization',
             'name' => self::SITE_NAME,
@@ -782,8 +783,11 @@ final class Prerenderer
             $items[] = [
                 '@type' => 'ListItem',
                 'position' => $position++,
-                'url' => self::BASE_URL . '/hadisler/' . (int) $hadith['id'] . '/' . $slug,
-                'name' => $this->clip((string) $hadith['content'], 100),
+                'item' => [
+                    '@type' => 'Article',
+                    'name' => $this->hadithListItemName($hadith),
+                    'url' => self::BASE_URL . '/hadisler/' . (int) $hadith['id'] . '/' . $slug,
+                ],
             ];
         }
 
@@ -831,6 +835,42 @@ final class Prerenderer
         }
 
         return $honorific !== null && $honorific !== '' ? $narrator . ' ' . $honorific : $narrator;
+    }
+
+    /**
+     * @param array<string, mixed> $hadith
+     */
+    private function hadithListItemName(array $hadith, int $maxLen = 100): string
+    {
+        $narrator = $this->formatNarrator((string) ($hadith['narrator'] ?? ''), $hadith['narrator_honorific'] ?? null);
+        if ($narrator !== '') {
+            return $narrator;
+        }
+
+        $content = trim((string) ($hadith['content'] ?? ''));
+        if ($content !== '') {
+            return $this->clip($content, $maxLen);
+        }
+
+        $category = trim((string) ($hadith['category_name'] ?? ''));
+        if ($category !== '') {
+            return $category;
+        }
+
+        return 'Hadis #' . (int) $hadith['id'];
+    }
+
+    /**
+     * @param array<string, mixed> $hadith
+     */
+    private function hadithPageTitle(array $hadith): string
+    {
+        $narrator = $this->formatNarrator((string) ($hadith['narrator'] ?? ''), $hadith['narrator_honorific'] ?? null);
+        if ($narrator !== '') {
+            return $narrator . ' - Hadis';
+        }
+
+        return $this->hadithListItemName($hadith, 80) . ' - Hadis';
     }
 
     // ---------------------------------------------------------------------

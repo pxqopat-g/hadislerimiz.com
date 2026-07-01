@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { HeroMetaLinks } from './HeroMetaLinks';
+import { useAccessibility } from './Accessibility/AccessibilityProvider';
 import type { HadithCitation } from '../types/citation';
 
 interface FeaturedHadithProps {
@@ -43,6 +44,9 @@ export function FeaturedHadith({
   verseNumber,
   translationText,
 }: FeaturedHadithProps) {
+  const { settings } = useAccessibility();
+  const isIslamicTheme = settings.siteTheme === 'islamic';
+  const isDarkMode = settings.darkMode;
   const [phase, setPhase] = useState<'hidden' | 'overlay' | 'quote' | 'meta' | 'done'>('hidden');
   const [visibleWords, setVisibleWords] = useState(0);
   const words = text.split(' ');
@@ -104,20 +108,38 @@ export function FeaturedHadith({
   return (
     <div className="relative featuredHadith w-full max-w-[100vw] overflow-x-hidden overflow-y-hidden isolate">
       <div
-        className="absolute inset-0 bg-gradient-to-br from-[#2a1708] via-[#3d2410] to-[#1f1205] transition-opacity duration-700"
+        className={`absolute inset-0 transition-opacity duration-700 ${
+          isIslamicTheme
+            ? isDarkMode
+              ? 'featured-hadith-bg-islamic'
+              : 'featured-hadith-bg-islamic-light'
+            : 'bg-gradient-to-br from-[#2a1708] via-[#3d2410] to-[#1f1205]'
+        }`}
         style={{ opacity: phase === 'hidden' ? 0 : 1 }}
       />
 
       <div
-        className="absolute -top-1/3 -left-1/4 w-[70%] h-[90%] rounded-full blur-3xl bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.5),transparent_60%)] animate-aurora"
+        className={`absolute -top-1/3 -left-1/4 w-[70%] h-[90%] rounded-full blur-3xl animate-aurora ${
+          isIslamicTheme
+            ? 'featured-hadith-aurora-islamic-1'
+            : 'bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.5),transparent_60%)]'
+        }`}
         style={{ opacity: phase === 'hidden' ? 0 : 1, transition: 'opacity 900ms ease' }}
       />
       <div
-        className="absolute -bottom-1/3 -right-1/4 w-[75%] h-[95%] rounded-full blur-3xl bg-[radial-gradient(circle_at_center,rgba(234,179,8,0.38),transparent_65%)] animate-aurora-slow"
+        className={`absolute -bottom-1/3 -right-1/4 w-[75%] h-[95%] rounded-full blur-3xl animate-aurora-slow ${
+          isIslamicTheme
+            ? 'featured-hadith-aurora-islamic-2'
+            : 'bg-[radial-gradient(circle_at_center,rgba(234,179,8,0.38),transparent_65%)]'
+        }`}
         style={{ opacity: phase === 'hidden' ? 0 : 1, transition: 'opacity 900ms ease' }}
       />
       <div
-        className="absolute top-1/4 right-1/3 w-[50%] h-[60%] rounded-full blur-3xl bg-[radial-gradient(circle_at_center,rgba(202,138,4,0.3),transparent_70%)] animate-aurora"
+        className={`absolute top-1/4 right-1/3 w-[50%] h-[60%] rounded-full blur-3xl animate-aurora ${
+          isIslamicTheme
+            ? 'featured-hadith-aurora-islamic-3'
+            : 'bg-[radial-gradient(circle_at_center,rgba(202,138,4,0.3),transparent_70%)]'
+        }`}
         style={{ opacity: phase === 'hidden' ? 0 : 1, transition: 'opacity 1200ms ease', animationDelay: '2s' }}
       />
 
@@ -232,7 +254,13 @@ export function FeaturedHadith({
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#1a0e04]/85 to-transparent pointer-events-none" />
+      <div
+        className={`absolute bottom-0 left-0 right-0 h-20 pointer-events-none ${
+          isIslamicTheme
+            ? 'featured-hadith-fade-islamic'
+            : 'bg-gradient-to-t from-[#1a0e04]/85 to-transparent'
+        }`}
+      />
     </div>
   );
 }

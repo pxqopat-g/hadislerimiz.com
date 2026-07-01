@@ -10,6 +10,7 @@ import {
   getCollectionBySlug,
 } from '../services/tagService';
 import type { HadithTag } from '../types/tag';
+import { getSourceCover } from '../constants/sourceCovers';
 
 export function CollectionDetail() {
   const { collectionSlug } = useParams<{ collectionSlug: string }>();
@@ -70,6 +71,8 @@ export function CollectionDetail() {
 
   if (notFound) return <Navigate to="/kaynaklar" replace />;
 
+  const coverSrc = collection ? getSourceCover(collection.slug, collection.name) : null;
+
   return (
     <PageShell>
         <nav className="flex items-center gap-1.5 text-sm text-amber-700 mb-6">
@@ -78,6 +81,18 @@ export function CollectionDetail() {
             Kaynaklar
           </Link>
         </nav>
+
+        {coverSrc && (
+          <div className="mb-6 flex justify-center sm:justify-start">
+            <img
+              src={coverSrc}
+              alt={`${collection?.name ?? 'Kaynak'} kapak görseli`}
+              className="w-32 sm:w-40 rounded-lg shadow-md border border-amber-100 object-cover aspect-[3/4]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
 
         <PageHeader
           title={collection?.name ?? '...'}

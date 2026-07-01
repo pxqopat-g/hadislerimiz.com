@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import DOMPurify from 'dompurify';
+import { ImageLightbox, type LightboxImage } from '../ImageLightbox';
 import { normalizeBlogContent } from '../../utils/blogContentUtils';
 
 interface BlogContentProps {
@@ -75,7 +76,13 @@ function MarkdownLink({
 
 export function BlogContent({ content, className = 'blog-content max-w-none' }: BlogContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const normalized = useMemo(() => normalizeBlogContent(content), [content]);
+
+  const openLightbox = useCallback((src: string, alt: string) => {
+    if (!src) return;
+    setLightbox({ src, alt: alt || 'Blog görseli' });
+  }, []);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -96,8 +103,25 @@ export function BlogContent({ content, className = 'blog-content max-w-none' }: 
       return;
     }
 
+    const images = container.querySelectorAll('img');
+    images.forEach((img) => {
+      img.setAttribute('data-zoomable', 'true');
+    });
+
     const handleClick = (event: MouseEvent) => {
-      const anchor = (event.target as HTMLElement).closest('a[href^="#"]');
+      const target = event.target as HTMLElement;
+
+      const img = target.closest('img');
+      if (img && container.contains(img)) {
+        const src = img.getAttribute('src');
+        if (src) {
+          event.preventDefault();
+          openLightbox(src, img.getAttribute('alt') ?? '');
+          return;
+        }
+      }
+
+      const anchor = target.closest('a[href^="#"]');
       if (!anchor || !container.contains(anchor)) {
         return;
       }
@@ -110,7 +134,25 @@ export function BlogContent({ content, className = 'blog-content max-w-none' }: 
 
     container.addEventListener('click', handleClick);
     return () => container.removeEventListener('click', handleClick);
-  }, [normalized.content, normalized.format]);
+  }, [normalized.content, normalized.format, openLightbox]);
+
+  const markdownImage = useCallback(
+    ({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
+      <img
+        {...props}
+        src={src}
+        alt={alt ?? ''}
+        data-zoomable="true"
+        className="cursor-zoom-in transition-transform duration-200 hover:scale-[1.02]"
+        onClick={() => {
+          if (typeof src === 'string') {
+            openLightbox(src, alt ?? '');
+          }
+        }}
+      />
+    ),
+    [openLightbox],
+  );
 
   if (normalized.format === 'html') {
     const sanitized = DOMPurify.sanitize(normalized.content, {
@@ -118,24 +160,31 @@ export function BlogContent({ content, className = 'blog-content max-w-none' }: 
     });
 
     return (
-      <div
-        ref={containerRef}
-        className={className}
-        dangerouslySetInnerHTML={{ __html: sanitized }}
-      />
+      <>
+        <div
+          ref={containerRef}
+          className={className}
+          dangerouslySetInnerHTML={{ __html: sanitized }}
+        />
+        <ImageLightbox image={lightbox} onClose={() => setLightbox(null)} />
+      </>
     );
   }
 
   return (
-    <div ref={containerRef} className={className}>
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        components={{
-          a: MarkdownLink,
-        }}
-      >
-        {normalized.content}
-      </ReactMarkdown>
-    </div>
+    <>
+      <div ref={containerRef} className={className}>
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            a: MarkdownLink,
+            img: markdownImage,
+          }}
+        >
+          {normalized.content}
+        </ReactMarkdown>
+      </div>
+      <ImageLightbox image={lightbox} onClose={() => setLightbox(null)} />
+    </>
   );
 }

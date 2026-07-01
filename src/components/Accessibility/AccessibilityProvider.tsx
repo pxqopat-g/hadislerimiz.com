@@ -1,12 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 export type FontScale = 'normal' | 'large' | 'xlarge';
+export type SiteTheme = 'classic' | 'islamic';
 
 export interface AccessibilitySettings {
   fontScale: FontScale;
   highContrast: boolean;
   reduceMotion: boolean;
   darkMode: boolean;
+  siteTheme: SiteTheme;
 }
 
 const STORAGE_KEY = 'hadislerimiz-a11y';
@@ -16,6 +18,7 @@ const DEFAULT_SETTINGS: AccessibilitySettings = {
   highContrast: false,
   reduceMotion: false,
   darkMode: false,
+  siteTheme: 'classic',
 };
 
 function prefersDarkScheme(): boolean {
@@ -34,6 +37,7 @@ function loadSettings(): AccessibilitySettings {
       highContrast: parsed.highContrast ?? DEFAULT_SETTINGS.highContrast,
       reduceMotion: parsed.reduceMotion ?? DEFAULT_SETTINGS.reduceMotion,
       darkMode: parsed.darkMode ?? DEFAULT_SETTINGS.darkMode,
+      siteTheme: parsed.siteTheme === 'islamic' ? 'islamic' : 'classic',
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -46,11 +50,13 @@ function applyToDocument(settings: AccessibilitySettings) {
   html.dataset.highContrast = settings.highContrast ? 'true' : 'false';
   html.dataset.reduceMotion = settings.reduceMotion ? 'true' : 'false';
   html.dataset.theme = settings.darkMode ? 'dark' : 'light';
+  html.dataset.siteTheme = settings.siteTheme;
 }
 
 interface AccessibilityContextValue {
   settings: AccessibilitySettings;
   setFontScale: (scale: FontScale) => void;
+  setSiteTheme: (theme: SiteTheme) => void;
   toggleHighContrast: () => void;
   toggleReduceMotion: () => void;
   toggleDarkMode: () => void;
@@ -82,6 +88,7 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
     () => ({
       settings,
       setFontScale: (fontScale: FontScale) => update({ fontScale }),
+      setSiteTheme: (siteTheme: SiteTheme) => update({ siteTheme }),
       toggleHighContrast: () => update({ highContrast: !settings.highContrast }),
       toggleReduceMotion: () => update({ reduceMotion: !settings.reduceMotion }),
       toggleDarkMode: () => update({ darkMode: !settings.darkMode }),

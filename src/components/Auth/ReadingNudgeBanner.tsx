@@ -53,7 +53,7 @@ export function ReadingNudgeBanner({ variant = 'home' }: ReadingNudgeBannerProps
           </Link>
           .{' '}
           <Link to="/sss#stats" className="theme-reading-nudge-guest-link">
-            İlerleme kaydı nedir?
+            (İlerleme kaydı nedir?)
           </Link>
         </p>
         <button

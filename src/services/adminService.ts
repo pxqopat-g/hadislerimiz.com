@@ -341,6 +341,7 @@ export interface MaintenanceTask {
   can_run: boolean;
   blocked_reason: string | null;
   ks_path?: string;
+  options?: Record<string, { type: string; label: string; default: boolean }>;
 }
 
 export interface MaintenanceStatus {
@@ -351,6 +352,11 @@ export interface MaintenanceStatus {
     ks_txt_exists: boolean;
     hadith_export_count: number;
     tag_export_count: number;
+    empty_tags_preview?: {
+      narrators: number;
+      books: number;
+      collections: number;
+    } | null;
   };
   tasks: MaintenanceTask[];
 }
